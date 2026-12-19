@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-cream: #f8f6f0;
+  --color-paper: #ffffff;
+  --color-chrome: #eeebe1;
+  --color-ink: #111318;
+  --color-ink-muted: #4b5563;
+
+  --color-hblue: #2563eb;
+  --color-hblue-dark: #1d4ed8;
+  --color-hred: #df3f2e;
+  --color-hred-dark: #c53020;
+  --color-hyellow: #f2b705;
+  --color-hgreen: #169c59;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-hblue);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle graph paper backdrop inside retro OS feature window */
+.graph-paper {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(17, 19, 24, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 19, 24, 0.055) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Crisp neo-brutalist offset shadow utilities */
+.brutal-shadow-ink {
+  box-shadow: 4px 4px 0 0 #111318;
+}
+.brutal-shadow-blue {
+  box-shadow: 5px 5px 0 0 #2563eb;
+}
+.brutal-shadow-red {
+  box-shadow: 5px 5px 0 0 #df3f2e;
+}
+.brutal-shadow-yellow {
+  box-shadow: 5px 5px 0 0 #f2b705;
+}
+.brutal-shadow-green {
+  box-shadow: 5px 5px 0 0 #169c59;
+}
+
+.brutal-btn {
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.brutal-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+}
+.brutal-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 0 #111318;
+}
+
+/* Horizontal playful marquee ticker */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle error shake */
+@keyframes subtle-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  22% {
+    transform: translateX(-6px);
+  }
+  44% {
+    transform: translateX(6px);
+  }
+  66% {
+    transform: translateX(-4px);
+  }
+  88% {
+    transform: translateX(3px);
+  }
+}
+
+.animate-shake {
+  animation: subtle-shake 320ms ease-in-out;
+}
+
+/* Animated cartoon smiling face */
+@keyframes cartoon-bounce-rock {
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg) scale(1);
+  }
+  25% {
+    transform: translateY(-10px) rotate(3deg) scale(1.04);
+  }
+  50% {
+    transform: translateY(0) rotate(-2deg) scale(0.98);
+  }
+  75% {
+    transform: translateY(-7px) rotate(4deg) scale(1.05);
+  }
+}
+
+.animate-cartoon-face {
+  transform-origin: center bottom;
+  animation: cartoon-bounce-rock 1.15s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+}
+
+@keyframes cartoon-wink {
+  0%, 40%, 56%, 100% {
+    transform: scaleY(1);
+  }
+  46%, 50% {
+    transform: scaleY(0.12);
+  }
+}
+
+.animate-cartoon-wink {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: cartoon-wink 2.6s ease-in-out infinite;
+}
+
+@keyframes cartoon-giggle-mouth {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08, 0.9);
+  }
+}
+
+.animate-cartoon-mouth {
+  transform-origin: center top;
+  transform-box: fill-box;
+  animation: cartoon-giggle-mouth 0.38s ease-in-out infinite;
+}
+
+@keyframes cartoon-sparkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.8) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(22deg);
+  }
+}
+
+.animate-cartoon-sparkle {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: cartoon-sparkle 1.4s ease-in-out infinite;
+}
+
+@keyframes cartoon-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.68) translateY(18px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.05) translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-cartoon-pop-in {
+  animation: cartoon-pop-in 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cursor-float {
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(2deg);
+  }
+}
+
+.animate-cursor-float {
+  animation: cursor-float 3.2s ease-in-out infinite;
+}
+
+@keyframes rule-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rule-in {
+  animation: rule-fade-in 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes stamp-slam {
+  0% {
+    opacity: 0;
+    transform: scale(1.32) rotate(-14deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.96) rotate(-7deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-8deg);
+  }
+}
+
+.animate-stamp {
+  animation: stamp-slam 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-shake,
+  .animate-cartoon-face,
+  .animate-cartoon-wink,
+  .animate-cartoon-mouth,
+  .animate-cartoon-sparkle,
+  .animate-cartoon-pop-in,
+  .animate-cursor-float,
+  .animate-rule-in,
+  .animate-stamp {
+    animation: none;
+  }
+}
+
+dialog::backdrop {
+  background-color: rgba(17, 19, 24, 0.52);
+  backdrop-filter: blur(2px);
+}
+
+.balance-heading {
+  text-wrap: balance;
+}

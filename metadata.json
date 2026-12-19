@@ -1,0 +1,6 @@
+{
+  "name": "The Never-Ending Club Registration Portal",
+  "description": "A satirical university club registration portal by the Office of Club Affairs featuring absurd rules, a live club pass preview, and a meme-inspired committee directory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
